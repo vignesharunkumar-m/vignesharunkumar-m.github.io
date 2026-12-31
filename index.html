@@ -238,6 +238,16 @@
       50% { transform: rotateY(-6deg) rotateX(3deg) translateY(-12px); }
     }
 
+    @media (max-width: 640px) {
+      .phone-3d {
+        transform: none;
+        animation: none;
+      }
+      .hero-stage:hover .phone-3d {
+        transform: none;
+      }
+    }
+
     .float-pill {
       animation: pillBob 4.6s ease-in-out infinite;
     }
@@ -502,35 +512,27 @@
               GPS, BLE &amp; RTL
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ====================================================================
-         ANIMATED STATS STRIP
-         ==================================================================== -->
-    <section aria-label="Key Metrics" class="py-6">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal glass-card rounded-3xl p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          <div class="text-center lg:text-left">
-            <p class="text-3xl sm:text-4xl font-extrabold font-mono text-cyan-400">
-              <span class="stat-counter" data-target="3.5" data-decimals="1" data-suffix="+">0</span>
-            </p>
-            <p class="text-xs sm:text-sm font-medium mt-1" style="color: var(--text-secondary);">Years Experience</p>
-          </div>
-          <div class="text-center lg:text-left">
-            <p class="text-3xl sm:text-4xl font-extrabold font-mono text-indigo-400">
-              <span class="stat-counter" data-target="8" data-decimals="0" data-suffix="+">0</span>
-            </p>
-            <p class="text-xs sm:text-sm font-medium mt-1" style="color: var(--text-secondary);">Live Apps &amp; Portals</p>
-          </div>
-          <div class="text-center lg:text-left">
-            <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400 tracking-tight">iOS, Android &amp; Web</p>
-            <p class="text-xs sm:text-sm font-medium mt-1.5" style="color: var(--text-secondary);">Cross-Platform Delivery</p>
-          </div>
-          <div class="text-center lg:text-left">
-            <p class="text-2xl sm:text-3xl font-extrabold gradient-name tracking-tight">US, Dubai &amp; Global</p>
-            <p class="text-xs sm:text-sm font-medium mt-1.5" style="color: var(--text-secondary);">International Projects</p>
+          <!-- Mobile Core Skill Badges (Visible on small screens below 3D Phone) -->
+          <div class="flex sm:hidden flex-wrap justify-center gap-2 -mt-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-card border-cyan-400/30 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>React Native
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-card border-indigo-400/30 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-indigo-400"></span>TypeScript
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-card border-emerald-400/30 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>React.js &amp; Web
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-card border-sky-400/30 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>Swift &amp; Kotlin
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-card border-amber-400/30 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>Redux &amp; SQLite
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-card border-violet-400/30 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-violet-400"></span>GPS, BLE &amp; RTL
+            </span>
           </div>
         </div>
       </div>
@@ -826,13 +828,13 @@
 
           <!-- Email Card with Copy Button -->
           <div class="max-w-xl mx-auto p-4 sm:p-5 rounded-2xl border flex flex-col sm:flex-row items-center justify-between gap-4" style="background: var(--bg-pill); border-color: var(--border-subtle);">
-            <div class="flex items-center gap-3 text-left">
+            <div class="flex items-center gap-3 text-left w-full sm:w-auto">
               <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z" />
                 </svg>
               </div>
-              <div class="break-all">
+              <div class="break-all min-w-0">
                 <p class="text-[11px] uppercase tracking-wider font-mono" style="color: var(--text-muted);">Direct Email</p>
                 <a href="mailto:vignesharunkumar2000@gmail.com" class="text-sm sm:text-base font-semibold hover:text-cyan-400 transition-colors">
                   vignesharunkumar2000@gmail.com
@@ -842,7 +844,7 @@
             <button
               id="copy-email-btn"
               type="button"
-              class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-md shadow-cyan-500/20 transition-all cursor-pointer"
+              class="w-full sm:w-auto justify-center shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-md shadow-cyan-500/20 transition-all cursor-pointer"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -851,25 +853,13 @@
             </button>
           </div>
 
-          <!-- LinkedIn, GitHub, Location & Resume Row -->
-          <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-            <a
-              href="https://www.linkedin.com/in/vignesh-arun-kumar/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl text-sm font-semibold glass-card hover:-translate-y-0.5 transition-all"
-            >
-              <svg class="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-              </svg>
-              LinkedIn
           <!-- LinkedIn, Location & Resume Row -->
-          <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+          <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 pt-2">
             <a
               href="https://www.linkedin.com/in/vignesh-arun-kumar/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl text-sm font-semibold glass-card hover:-translate-y-0.5 transition-all"
+              class="w-full sm:w-auto justify-center inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl text-sm font-semibold glass-card hover:-translate-y-0.5 transition-all"
             >
               <svg class="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
@@ -877,7 +867,7 @@
               LinkedIn
             </a>
 
-            <div class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-medium glass-card">
+            <div class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-medium glass-card">
               <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -888,7 +878,7 @@
             <a
               href="Vignesh_Arun_Kumar_React_Native_Developer.pdf"
               download="Vignesh_Arun_Kumar_React_Native_Developer.pdf"
-              class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 transition-all"
+              class="w-full sm:w-auto justify-center inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 transition-all"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
@@ -900,6 +890,31 @@
       </div>
     </section>
   </main>
+
+  <!-- ======================================================================
+       DEDICATED FULL-PAGE PROJECT DETAIL VIEW (SHOWN WHEN ?project=<id>)
+       ====================================================================== -->
+  <section id="project-detail-page" class="hidden relative z-10 min-h-screen pt-24 pb-16 sm:pt-28 sm:pb-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <a
+          id="back-to-portfolio-btn"
+          href="index.html"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold glass-card hover:text-cyan-400 transition-colors"
+        >
+          ← Back to Portfolio
+        </a>
+        <button
+          type="button"
+          onclick="window.close()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold glass-card hover:text-rose-400 transition-colors cursor-pointer"
+        >
+          ✕ Close Tab
+        </button>
+      </div>
+      <div id="project-detail-page-content" class="glass-card rounded-3xl p-5 sm:p-8"></div>
+    </div>
+  </section>
 
   <!-- ======================================================================
        MINIMAL FOOTER
@@ -1142,7 +1157,7 @@
          -------------------------------------------------------------------- */
       function getAppMockupSVG(project) {
         const c = project.accent;
-        const svgAttrs = `viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice" style="width:100%;height:auto;display:block;" fill="none" xmlns="http://www.w3.org/2000/svg"`;
+        const svgAttrs = `viewBox="0 0 360 180" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;" fill="none" xmlns="http://www.w3.org/2000/svg"`;
         switch (project.mockupType) {
           case 'gps-route':
             return `
@@ -1316,21 +1331,23 @@
 
         card.innerHTML = `
           <div class="space-y-4">
-            <!-- Custom App Preview Header -->
-            <div class="relative w-full rounded-2xl overflow-hidden border bg-[#0B1222]" style="border-color: var(--border-subtle);">
+            <!-- Custom App Preview Header (Fixed 2:1 Aspect Ratio, No Overlapping Badges) -->
+            <div class="w-full aspect-[2/1] rounded-2xl overflow-hidden border bg-[#0B1222]" style="border-color: var(--border-subtle);">
               ${getAppMockupSVG(proj)}
-              <div class="absolute top-2.5 left-2.5 w-9 h-9 rounded-xl flex items-center justify-center font-mono font-bold text-xs text-white shadow-lg" style="background: linear-gradient(135deg, ${proj.accent}, #6366F1);">
-                ${proj.monogram}
-              </div>
             </div>
 
             <!-- Category & Region Badges -->
             <div class="flex flex-wrap gap-1.5">${badgesHtml}</div>
 
-            <!-- Title & Short Summary -->
-            <div>
-              <h3 class="text-lg font-bold tracking-tight">${proj.title}</h3>
-              <p class="text-xs font-mono mt-0.5" style="color: var(--accent-cyan);">${proj.subtitle}</p>
+            <!-- Monogram + Title & Subtitle (Clean Flex Row, Zero Overlap) -->
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center font-mono font-bold text-xs text-white shadow-md" style="background: linear-gradient(135deg, ${proj.accent}, #6366F1);">
+                ${proj.monogram}
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-lg font-bold tracking-tight leading-snug">${proj.title}</h3>
+                <p class="text-xs font-mono mt-0.5 leading-snug" style="color: var(--accent-cyan);">${proj.subtitle}</p>
+              </div>
             </div>
             <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">${proj.shortSummary}</p>
 
@@ -1355,26 +1372,28 @@
           }
         });
 
-        // 3D Tilt & Cursor Glow
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty('--mouse-x', `${x}px`);
-          card.style.setProperty('--mouse-y', `${y}px`);
-          const rotateX = ((y - rect.height / 2) / rect.height) * -5;
-          const rotateY = ((x - rect.width / 2) / rect.width) * 5;
-          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = '';
-        });
+        // 3D Tilt & Cursor Glow (Desktop hover devices only for smooth mobile touch)
+        if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+            const rotateX = ((y - rect.height / 2) / rect.height) * -5;
+            const rotateY = ((x - rect.width / 2) / rect.width) * 5;
+            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        }
 
         projectsGrid.appendChild(card);
       });
 
       /* --------------------------------------------------------------------
-         4. NEW TAB PROJECT DETAIL PAGE GENERATOR (+ MODAL FALLBACK)
+         4. NEW TAB PROJECT DETAIL ROUTER (+ DEDICATED FULL-PAGE VIEW & FALLBACK)
          -------------------------------------------------------------------- */
       function buildActionButtonsHTML(links) {
         let btns = '';
@@ -1390,87 +1409,60 @@
         return btns;
       }
 
-      function openProjectDetailInNewTab(proj) {
-        const bg = '#060913';
-        const cardBg = 'rgba(15,23,42,0.82)';
-        const textPrimary = '#F8FAFC';
-        const textSecondary = '#94A3B8';
-        const border = 'rgba(148,163,184,0.18)';
-
+      function buildProjectDetailInnerHTML(proj) {
         const badgesHtml = proj.badges
-          .map((b) => `<span style="padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;background:${proj.accentSoft};color:${proj.accent};border:1px solid ${proj.accent}44;">${b}</span>`)
+          .map((b) => `<span class="px-3 py-1 rounded-full text-xs font-semibold" style="background:${proj.accentSoft}; color:${proj.accent}; border:1px solid ${proj.accent}44;">${b}</span>`)
           .join('');
-
         const featuresHtml = proj.features
-          .map((f) => `<li style="margin-bottom:10px;line-height:1.65;color:${textSecondary};">${f}</li>`)
+          .map((f) => `<li class="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);"><span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background:${proj.accent};"></span><span>${f}</span></li>`)
           .join('');
-
         const techHtml = proj.tech
-          .map((t) => `<span style="padding:7px 13px;border-radius:12px;font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(6,182,212,0.1);color:${textPrimary};border:1px solid ${border};">${t}</span>`)
+          .map((t) => `<span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono">${t}</span>`)
           .join('');
 
-        const detailHTML = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${proj.title} — Vignesh Arun Kumar M</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: ${bg}; color: ${textPrimary}; padding: 24px 16px 56px; }
-    .container { max-width: 920px; margin: 0 auto; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
-    .brand { font-weight: 800; font-size: 18px; background: linear-gradient(120deg, #06B6D4, #6366F1, #10B981); -webkit-background-clip: text; color: transparent; }
-    .close-btn { padding: 10px 18px; border-radius: 12px; border: 1px solid ${border}; background: ${cardBg}; color: ${textPrimary}; font-weight: 600; font-size: 13px; cursor: pointer; }
-    .card { background: ${cardBg}; border: 1px solid ${border}; border-radius: 26px; padding: 28px; box-shadow: 0 20px 50px -20px rgba(0,0,0,0.45); }
-    .hero-mockup { width: 100%; background: #0B1222; border-radius: 18px; overflow: hidden; border: 1px solid ${border}; margin-bottom: 24px; }
-    .hero-mockup svg { width: 100%; height: auto; display: block; }
-    h1 { margin: 14px 0 6px; font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -0.02em; }
-    .subtitle { font-family: 'JetBrains Mono', monospace; color: ${proj.accent}; font-size: 14px; margin: 0 0 18px; }
-    .section-title { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; font-family: 'JetBrains Mono', monospace; color: ${proj.accent}; margin: 28px 0 12px; }
-    .overview { color: ${textSecondary}; line-height: 1.75; font-size: 15.5px; margin: 0; }
-    ul { padding-left: 20px; margin: 0; }
-    .flex-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="topbar">
-      <div class="brand">Vignesh Arun Kumar M</div>
-      <button class="close-btn" onclick="window.close()">✕ Close Tab</button>
-    </div>
-    <div class="card">
-      <div class="hero-mockup">${getAppMockupSVG(proj)}</div>
-      <div class="flex-wrap">${badgesHtml}</div>
-      <h1>${proj.title}</h1>
-      <p class="subtitle">${proj.subtitle}</p>
-      <p class="overview">${proj.overview}</p>
+        return `
+          <div class="space-y-6">
+            <div class="w-full aspect-[2/1] rounded-2xl overflow-hidden border bg-[#0B1222]" style="border-color: var(--border-subtle);">${getAppMockupSVG(proj)}</div>
+            <div class="flex flex-wrap gap-2">${badgesHtml}</div>
+            <div class="flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-2xl shrink-0 flex items-center justify-center font-mono font-bold text-sm text-white shadow-lg" style="background: linear-gradient(135deg, ${proj.accent}, #6366F1);">
+                ${proj.monogram}
+              </div>
+              <div class="min-w-0">
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">${proj.title}</h1>
+                <p class="font-mono text-xs sm:text-sm mt-1" style="color:${proj.accent};">${proj.subtitle}</p>
+              </div>
+            </div>
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">${proj.overview}</p>
+            <div>
+              <h2 class="font-mono text-xs uppercase tracking-wider mb-3" style="color:${proj.accent};">Key Features &amp; Contributions</h2>
+              <ul class="space-y-2.5">${featuresHtml}</ul>
+            </div>
+            <div>
+              <h2 class="font-mono text-xs uppercase tracking-wider mb-3" style="color:${proj.accent};">Technology Stack</h2>
+              <div class="flex flex-wrap gap-2">${techHtml}</div>
+            </div>
+            <div>
+              <h2 class="font-mono text-xs uppercase tracking-wider mb-3" style="color:${proj.accent};">Live Links &amp; App Stores</h2>
+              <div class="flex flex-wrap gap-3">${buildActionButtonsHTML(proj.links)}</div>
+            </div>
+          </div>
+        `;
+      }
 
-      <div class="section-title">Key Features &amp; Contributions</div>
-      <ul>${featuresHtml}</ul>
+      function openProjectDetailInNewTab(proj) {
+        // When hosted on GitHub Pages / HTTP(S), open real ?project=<id> URL in a new tab (fixes Safari blank tab!)
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          try {
+            const targetUrl = new URL(window.location.href);
+            targetUrl.searchParams.set('project', proj.id);
+            targetUrl.hash = '';
+            const win = window.open(targetUrl.toString(), '_blank', 'noopener');
+            if (win) return;
+          } catch (_) {}
+        }
 
-      <div class="section-title">Technology Stack</div>
-      <div class="flex-wrap">${techHtml}</div>
-
-      <div class="section-title">Live Links &amp; App Stores</div>
-      <div class="flex-wrap">${buildActionButtonsHTML(proj.links)}</div>
-    </div>
-  </div>
-</body>
-</html>`;
-
-        try {
-          const newTab = window.open('', '_blank');
-          if (newTab && newTab.document) {
-            newTab.document.open();
-            newTab.document.write(detailHTML);
-            newTab.document.close();
-            return;
-          }
-        } catch (_) {}
-
-        // Automatic In-Page Modal Fallback if Popups Are Blocked
+        // In sandboxed preview iframes or if popups are blocked, open cleanly in the responsive modal
         openProjectModalFallback(proj);
       }
 
@@ -1479,36 +1471,7 @@
       const modalCloseBtn = document.getElementById('modal-close-btn');
 
       function openProjectModalFallback(proj) {
-        const badgesHtml = proj.badges
-          .map((b) => `<span class="px-3 py-1 rounded-full text-xs font-semibold" style="background:${proj.accentSoft}; color:${proj.accent}; border:1px solid ${proj.accent}44;">${b}</span>`)
-          .join('');
-        const featuresHtml = proj.features
-          .map((f) => `<li class="flex items-start gap-2.5 text-sm sm:text-base" style="color: var(--text-secondary);"><span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background:${proj.accent};"></span><span>${f}</span></li>`)
-          .join('');
-        const techHtml = proj.tech
-          .map((t) => `<span class="skill-pill px-3 py-1.5 rounded-xl text-xs font-mono">${t}</span>`)
-          .join('');
-
-        modalContent.innerHTML = `
-          <div class="space-y-6">
-            <div class="w-full rounded-2xl overflow-hidden border bg-[#0B1222]" style="border-color: var(--border-subtle);">${getAppMockupSVG(proj)}</div>
-            <div class="flex flex-wrap gap-2">${badgesHtml}</div>
-            <div>
-              <h2 class="text-2xl sm:text-3xl font-extrabold">${proj.title}</h2>
-              <p class="font-mono text-sm mt-1" style="color:${proj.accent};">${proj.subtitle}</p>
-            </div>
-            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">${proj.overview}</p>
-            <div>
-              <h3 class="font-mono text-xs uppercase tracking-wider mb-3" style="color:${proj.accent};">Key Features &amp; Contributions</h3>
-              <ul class="space-y-2">${featuresHtml}</ul>
-            </div>
-            <div>
-              <h3 class="font-mono text-xs uppercase tracking-wider mb-3" style="color:${proj.accent};">Technology Stack</h3>
-              <div class="flex flex-wrap gap-2">${techHtml}</div>
-            </div>
-            <div class="flex flex-wrap gap-3 pt-2">${buildActionButtonsHTML(proj.links)}</div>
-          </div>
-        `;
+        modalContent.innerHTML = buildProjectDetailInnerHTML(proj);
         projectModal.classList.remove('hidden');
         projectModal.classList.add('flex');
       }
@@ -1524,13 +1487,29 @@
         }
       });
 
-      // Support URL query parameter ?project=<id>
+      // Render Dedicated Full-Page Project View when opened via ?project=<id>
       try {
         const params = new URLSearchParams(window.location.search);
         const projId = params.get('project');
         if (projId) {
           const found = PROJECTS.find((p) => p.id === projId);
-          if (found) openProjectModalFallback(found);
+          if (found) {
+            document.title = `${found.title} — Vignesh Arun Kumar M`;
+            const mainEl = document.querySelector('main');
+            const detailSection = document.getElementById('project-detail-page');
+            const detailContainer = document.getElementById('project-detail-page-content');
+            const backBtn = document.getElementById('back-to-portfolio-btn');
+            if (mainEl && detailSection && detailContainer) {
+              mainEl.classList.add('hidden');
+              detailSection.classList.remove('hidden');
+              detailContainer.innerHTML = buildProjectDetailInnerHTML(found);
+              if (backBtn) {
+                const homeUrl = new URL(window.location.href);
+                homeUrl.searchParams.delete('project');
+                backBtn.setAttribute('href', homeUrl.toString());
+              }
+            }
+          }
         }
       } catch (_) {}
 
