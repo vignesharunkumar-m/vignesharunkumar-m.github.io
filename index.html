@@ -327,6 +327,28 @@
       opacity: 1;
       pointer-events: auto;
     }
+
+    .modal-scroll {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    .modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .modal-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+
+    .modal-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(6, 182, 212, 0.5);
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-cyan-400/30 selection:text-cyan-200">
@@ -339,24 +361,13 @@
   <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
 
   <!-- ======================================================================
-       STRICT MINIMAL TOP HEADER BAR (FULL NAME ONLY)
-       ====================================================================== -->
-  <header class="glass-nav fixed top-0 left-0 right-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-center sm:justify-start">
-      <a href="#home" class="text-xl sm:text-2xl font-extrabold tracking-tight gradient-name focus:outline-none">
-        Vignesh Arun Kumar M
-      </a>
-    </div>
-  </header>
-
-  <!-- ======================================================================
        MAIN CONTENT
        ====================================================================== -->
   <main class="relative z-10">
     <!-- ====================================================================
          HERO SECTION
          ==================================================================== -->
-    <section id="home" class="min-h-screen flex items-center pt-28 pb-16 sm:pt-32 sm:pb-24">
+    <section id="home" class="min-h-screen flex items-center pt-12 pb-16 sm:pt-20 sm:pb-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <!-- Left Column: Intro & Primary CTAs -->
@@ -583,7 +594,7 @@
             <span class="font-mono text-xs uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Featured Work</span>
             <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Live Mobile &amp; Web Applications</h2>
             <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
-              Click any project card to open its complete architecture, tech stack, preview, and live store/web links in a dedicated tab.
+              Click any project card to view its complete architecture, tech stack, preview, and live store/web links.
             </p>
           </div>
 
@@ -928,31 +939,6 @@
   </main>
 
   <!-- ======================================================================
-       DEDICATED FULL-PAGE PROJECT DETAIL VIEW (SHOWN WHEN ?project=<id>)
-       ====================================================================== -->
-  <section id="project-detail-page" class="hidden relative z-10 min-h-screen pt-24 pb-16 sm:pt-28 sm:pb-24">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <a
-          id="back-to-portfolio-btn"
-          href="index.html"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold glass-card hover:text-cyan-400 transition-colors"
-        >
-          ← Back to Portfolio
-        </a>
-        <button
-          type="button"
-          onclick="window.close()"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold glass-card hover:text-rose-400 transition-colors cursor-pointer"
-        >
-          ✕ Close Tab
-        </button>
-      </div>
-      <div id="project-detail-page-content" class="glass-card rounded-3xl p-5 sm:p-8"></div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
        MINIMAL FOOTER
        ====================================================================== -->
   <footer class="relative z-10 border-t py-8" style="border-color: var(--border-subtle);">
@@ -964,16 +950,28 @@
   </footer>
 
   <!-- ======================================================================
-       FALLBACK IN-PAGE MODAL (IF POPUPS ARE BLOCKED OR ?project= PARAM USED)
+       PROJECT DETAILS MODAL (STATIC HEADER + SCROLLABLE BODY)
        ====================================================================== -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md overflow-y-auto" role="dialog" aria-modal="true">
-    <div class="relative w-full max-w-4xl my-auto rounded-3xl glass-card p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-      <button id="modal-close-btn" type="button" aria-label="Close Project Details" class="absolute top-5 right-5 p-2.5 rounded-xl glass-card hover:text-cyan-400 cursor-pointer">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-      <div id="modal-content"></div>
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="relative w-full max-w-3xl max-h-[90dvh] sm:max-h-[88vh] flex flex-col rounded-2xl sm:rounded-3xl border shadow-2xl overflow-hidden" style="background: #0B1222; border-color: var(--border-subtle);">
+      <!-- Static Modal Header (Title Left, Close Button Right) -->
+      <div class="shrink-0 flex items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 border-b" style="background: rgba(11, 18, 34, 0.96); border-color: var(--border-subtle);">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="modal-project-monogram" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 flex items-center justify-center font-mono font-bold text-xs sm:text-sm text-white shadow-md"></div>
+          <div class="min-w-0">
+            <h2 id="modal-project-title" class="text-base sm:text-xl font-bold tracking-tight truncate"></h2>
+            <p id="modal-project-subtitle" class="font-mono text-[11px] sm:text-xs truncate"></p>
+          </div>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close Project Details" class="shrink-0 p-2 sm:p-2.5 rounded-xl border hover:border-cyan-400/50 hover:text-cyan-400 transition-colors cursor-pointer" style="background: rgba(15, 23, 42, 0.8); border-color: var(--border-subtle); color: var(--text-primary);">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Modal Body -->
+      <div id="modal-content" class="modal-scroll flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 sm:space-y-6"></div>
     </div>
   </div>
 
@@ -1354,7 +1352,7 @@
         card.dataset.categories = proj.categories.join(',');
         card.setAttribute('tabindex', '0');
         card.setAttribute('role', 'button');
-        card.setAttribute('aria-label', `Open full details for ${proj.title} in a new tab`);
+        card.setAttribute('aria-label', `View full details for ${proj.title}`);
 
         const badgesHtml = proj.badges
           .map((b) => `<span class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold" style="background:${proj.accentSoft}; color:${proj.accent}; border:1px solid ${proj.accent}40;">${b}</span>`)
@@ -1391,20 +1389,20 @@
             <div class="flex flex-wrap gap-1.5">${techHtml}</div>
           </div>
 
-          <!-- Footer Row: Quick Store/Web Links + Click for Details -->
+          <!-- Footer Row: Quick Store/Web Links + More Details -->
           <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
             <div class="flex flex-wrap items-center gap-1.5">${renderQuickLinks(proj.links)}</div>
             <span class="text-xs font-semibold inline-flex items-center gap-1" style="color: var(--accent-cyan);">
-              Click for Full Details ↗
+              More Details →
             </span>
           </div>
         `;
 
-        card.addEventListener('click', () => openProjectDetailInNewTab(proj));
+        card.addEventListener('click', () => openProjectModal(proj));
         card.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            openProjectDetailInNewTab(proj);
+            openProjectModal(proj);
           }
         });
 
@@ -1429,23 +1427,23 @@
       });
 
       /* --------------------------------------------------------------------
-         4. NEW TAB PROJECT DETAIL ROUTER (+ DEDICATED FULL-PAGE VIEW & FALLBACK)
+         4. PROJECT DETAILS MODAL (STATIC HEADER + SCROLLABLE CONTENT)
          -------------------------------------------------------------------- */
       function buildActionButtonsHTML(links) {
         let btns = '';
         if (links.playStore) {
-          btns += `<a href="${links.playStore}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:14px;background:rgba(16,185,129,0.16);color:#10B981;border:1px solid rgba(16,185,129,0.35);font-weight:600;font-size:14px;text-decoration:none;">▶ Google Play Store</a>`;
+          btns += `<a href="${links.playStore}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition-colors" style="background:rgba(16,185,129,0.16);color:#10B981;border:1px solid rgba(16,185,129,0.35);">▶ Google Play Store</a>`;
         }
         if (links.appStore) {
-          btns += `<a href="${links.appStore}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:14px;background:rgba(99,102,241,0.16);color:#818CF8;border:1px solid rgba(99,102,241,0.35);font-weight:600;font-size:14px;text-decoration:none;"> Apple App Store</a>`;
+          btns += `<a href="${links.appStore}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition-colors" style="background:rgba(99,102,241,0.16);color:#818CF8;border:1px solid rgba(99,102,241,0.35);"> Apple App Store</a>`;
         }
         if (links.web) {
-          btns += `<a href="${links.web}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:14px;background:rgba(6,182,212,0.16);color:#06B6D4;border:1px solid rgba(6,182,212,0.35);font-weight:600;font-size:14px;text-decoration:none;">🌐 Open Live Website</a>`;
+          btns += `<a href="${links.web}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition-colors" style="background:rgba(6,182,212,0.16);color:#06B6D4;border:1px solid rgba(6,182,212,0.35);">🌐 Open Live Website</a>`;
         }
         return btns;
       }
 
-      function buildProjectDetailInnerHTML(proj) {
+      function buildProjectModalBodyHTML(proj) {
         const badgesHtml = proj.badges
           .map((b) => `<span class="px-3 py-1 rounded-full text-xs font-semibold" style="background:${proj.accentSoft}; color:${proj.accent}; border:1px solid ${proj.accent}44;">${b}</span>`)
           .join('');
@@ -1457,95 +1455,71 @@
           .join('');
 
         return `
-          <div class="space-y-6">
-            <div class="w-full aspect-[2/1] rounded-2xl overflow-hidden border bg-[#0B1222]" style="border-color: var(--border-subtle);">${getAppMockupSVG(proj)}</div>
-            <div class="flex flex-wrap gap-2">${badgesHtml}</div>
-            <div class="flex items-start gap-3.5">
-              <div class="w-12 h-12 rounded-2xl shrink-0 flex items-center justify-center font-mono font-bold text-sm text-white shadow-lg" style="background: linear-gradient(135deg, ${proj.accent}, #6366F1);">
-                ${proj.monogram}
-              </div>
-              <div class="min-w-0">
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">${proj.title}</h1>
-                <p class="font-mono text-xs sm:text-sm mt-1" style="color:${proj.accent};">${proj.subtitle}</p>
-              </div>
-            </div>
-            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">${proj.overview}</p>
-            <div>
-              <h2 class="font-mono text-xs uppercase tracking-wider mb-3" style="color:${proj.accent};">Key Features &amp; Contributions</h2>
-              <ul class="space-y-2.5">${featuresHtml}</ul>
-            </div>
-            <div>
-              <h2 class="font-mono text-xs uppercase tracking-wider mb-3" style="color:${proj.accent};">Technology Stack</h2>
-              <div class="flex flex-wrap gap-2">${techHtml}</div>
-            </div>
-            <div>
-              <h2 class="font-mono text-xs uppercase tracking-wider mb-3" style="color:${proj.accent};">Live Links &amp; App Stores</h2>
-              <div class="flex flex-wrap gap-3">${buildActionButtonsHTML(proj.links)}</div>
-            </div>
+          <div class="w-full aspect-[2/1] rounded-2xl overflow-hidden border bg-[#0B1222]" style="border-color: var(--border-subtle);">${getAppMockupSVG(proj)}</div>
+          <div class="flex flex-wrap gap-2">${badgesHtml}</div>
+          <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">${proj.overview}</p>
+          <div>
+            <h3 class="font-mono text-xs uppercase tracking-wider mb-3" style="color:${proj.accent};">Key Features &amp; Contributions</h3>
+            <ul class="space-y-2.5">${featuresHtml}</ul>
+          </div>
+          <div>
+            <h3 class="font-mono text-xs uppercase tracking-wider mb-3" style="color:${proj.accent};">Technology Stack</h3>
+            <div class="flex flex-wrap gap-2">${techHtml}</div>
+          </div>
+          <div class="pb-1">
+            <h3 class="font-mono text-xs uppercase tracking-wider mb-3" style="color:${proj.accent};">Live Links &amp; App Stores</h3>
+            <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3">${buildActionButtonsHTML(proj.links)}</div>
           </div>
         `;
-      }
-
-      function openProjectDetailInNewTab(proj) {
-        // When hosted on GitHub Pages / HTTP(S), open real ?project=<id> URL in a new tab (fixes Safari blank tab!)
-        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-          try {
-            const targetUrl = new URL(window.location.href);
-            targetUrl.searchParams.set('project', proj.id);
-            targetUrl.hash = '';
-            const win = window.open(targetUrl.toString(), '_blank', 'noopener');
-            if (win) return;
-          } catch (_) {}
-        }
-
-        // In sandboxed preview iframes or if popups are blocked, open cleanly in the responsive modal
-        openProjectModalFallback(proj);
       }
 
       const projectModal = document.getElementById('project-modal');
       const modalContent = document.getElementById('modal-content');
       const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalTitle = document.getElementById('modal-project-title');
+      const modalSubtitle = document.getElementById('modal-project-subtitle');
+      const modalMonogram = document.getElementById('modal-project-monogram');
 
-      function openProjectModalFallback(proj) {
-        modalContent.innerHTML = buildProjectDetailInnerHTML(proj);
+      function openProjectModal(proj) {
+        if (!projectModal || !modalContent) return;
+        modalTitle.textContent = proj.title;
+        modalSubtitle.textContent = proj.subtitle;
+        modalSubtitle.style.color = proj.accent;
+        modalMonogram.textContent = proj.monogram;
+        modalMonogram.style.background = `linear-gradient(135deg, ${proj.accent}, #6366F1)`;
+
+        modalContent.innerHTML = buildProjectModalBodyHTML(proj);
+        modalContent.scrollTop = 0;
+
         projectModal.classList.remove('hidden');
         projectModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
       }
 
-      modalCloseBtn.addEventListener('click', () => {
+      function closeProjectModal() {
+        if (!projectModal) return;
         projectModal.classList.add('hidden');
         projectModal.classList.remove('flex');
-      });
+        document.body.style.overflow = '';
+      }
+
+      modalCloseBtn.addEventListener('click', closeProjectModal);
       projectModal.addEventListener('click', (e) => {
-        if (e.target === projectModal) {
-          projectModal.classList.add('hidden');
-          projectModal.classList.remove('flex');
+        if (e.target === projectModal) closeProjectModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !projectModal.classList.contains('hidden')) {
+          closeProjectModal();
         }
       });
 
-      // Render Dedicated Full-Page Project View when opened via ?project=<id>
+      // Open modal automatically if someone visits with ?project=<id>
       try {
         const params = new URLSearchParams(window.location.search);
         const projId = params.get('project');
         if (projId) {
           const found = PROJECTS.find((p) => p.id === projId);
-          if (found) {
-            document.title = `${found.title} — Vignesh Arun Kumar M`;
-            const mainEl = document.querySelector('main');
-            const detailSection = document.getElementById('project-detail-page');
-            const detailContainer = document.getElementById('project-detail-page-content');
-            const backBtn = document.getElementById('back-to-portfolio-btn');
-            if (mainEl && detailSection && detailContainer) {
-              mainEl.classList.add('hidden');
-              detailSection.classList.remove('hidden');
-              detailContainer.innerHTML = buildProjectDetailInnerHTML(found);
-              if (backBtn) {
-                const homeUrl = new URL(window.location.href);
-                homeUrl.searchParams.delete('project');
-                backBtn.setAttribute('href', homeUrl.toString());
-              }
-            }
-          }
+          if (found) openProjectModal(found);
         }
       } catch (_) {}
 
